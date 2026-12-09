@@ -1,37 +1,37 @@
-简体中文 · [繁體中文](README.zh-Hant.md) · [English](README.en.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [Español](README.es.md) · [Français](README.fr.md)
+[简体中文](README.zh-Hans.md) · [繁體中文](README.zh-Hant.md) · English · [日本語](README.ja.md) · [한국어](README.ko.md) · [Español](README.es.md) · [Français](README.fr.md)
 
-# 雷雨停电夜 · 万家灯火
+# Storm Window · Lights After the Blackout
 
-在一扇装着微缩城市的窗里，推着雷云给末班电车照路。雷云经过后，住户各自留灯一段时间，再一户一户睡下去。右下角是归港码头：小船会拐进泊位，导航灯慢慢扫过水面。
+A miniature city sits inside a window. Push the thundercloud along and light the way for the last tram. After the cloud passes, each household leaves its lights on for a while, then goes to sleep one window at a time. Homecoming Pier is at the lower right: a boat turns into its berth, and the beacon sweeps slowly across the water.
 
-[![雷雨停电夜：末班车已回站，归港码头的灯还亮着](aasets/storm-cn.png)](aasets/storm-cn.mp4)
+[![Storm Window: the last tram is home, and Homecoming Pier is still lit](aasets/storm-en.png)](aasets/storm-en.mp4)
 
-点图片播放约 37 秒的演示。
+Select the picture to play the demo, about 37 seconds.
 
-## 本地运行
+## Run locally
 
-需要 Node.js 20.19+ 或 22.12+。
+Node.js 20.19+ or 22.12+ is required.
 
 ```sh
 npm ci
 npm run dev
 ```
 
-打开 [http://127.0.0.1:4362/](http://127.0.0.1:4362/)。
+Open [http://127.0.0.1:4362/](http://127.0.0.1:4362/).
 
-- **控云：**横拖云团，停稳后继续按住。云团会膨大，云底越蓄越亮。松手落雷，长按约 3 秒可以蓄满。轻点放小雷。发蓝光的屋顶提示可击中的位置。拖动标题栏也可以把云在窗口里晃起来。
-- **送末班电车回站：**点亮旧车站让电车发车，再点亮商街、桥头。前方没灯时，车会停下来等。经过的路段可以慢慢熄灯。
-- **看海：**可以切换细雨、雷雨、海雾，雨势、水面和航标光束会随天气改变。等一会儿，归航的渔船会靠岸，有人提着鱼箱走上栈桥。
-- **语言：**默认使用英语。标题栏右上角的地球菜单可切换简体中文、繁體中文、英语、日语、韩语、西班牙语和法语，选择会记在这个浏览器里。
-- **键盘：**聚焦取景器后，用左右方向键移动云团，按住 Shift 加大步长。按住空格蓄雷，松开落雷。开启系统「减少动态效果」后会关闭随机闪电，并减弱闪光与环境运动。
+- **The cloud:** Drag it sideways. Once it is steady, keep holding. The cloud swells, and its underside grows brighter. Release to strike. A hold of about three seconds reaches a full charge; a short tap drops a small bolt. Roofs glowing blue are the places a strike can land. Dragging the title bar shakes the cloud inside the window.
+- **Bring the last tram home:** Light Old Station to send the tram off, then light the Market and the Bridge. The tram waits wherever the next stretch is still dark. Lights along a stretch it has already passed can fade.
+- **The harbor:** Switch among Drizzle, Thunderstorm, and Sea mist. Rain, the water, and the beacon change with the weather. Wait a moment and a fishing boat comes in. Someone walks the pier with a crate of fish.
+- **Language:** English is the default. The globe menu at the top right of the title bar switches among 简体中文, 繁體中文, English, 日本語, 한국어, Español, and Français. The choice is remembered in this browser.
+- **Keyboard:** Focus the city view, then use the left and right arrow keys to move the cloud. Hold Shift for a larger step. Hold Space to charge and release to strike. With Reduce motion turned on, random lightning stays off, and flashes and ambient motion are quieter.
 
-页面打开时，窗灯是熄灭的，几盏路灯会一直亮着。没有按住云团时，天空偶尔会闪电；这些闪电留在云层里，不会点亮房屋。点击「播放演示」可观看同一段约 37 秒的演示。
+When the page opens, the windows are dark and a few streetlights stay on. If you are not holding the cloud, the sky still flashes now and then. Those bolts stay in the clouds and do not light the houses. Play demo runs the same demonstration of about 37 seconds.
 
-3D 场景使用 Three.js / WebGL。楼房、电车、铁桥和渔港为程序化几何模型，GLSL 渲染体积云和雨幕，渲染平面实时反射水面，Canvas 2D 叠加玻璃雨滴。窗灯通过实例属性单独控制。亮灯节奏在 [src/power.js](src/power.js)，蓄雷与行车规则在 [src/play.js](src/play.js)，界面文案在 [src/i18n.js](src/i18n.js)。
+The 3D scene uses Three.js and WebGL. Buildings, the tram, the iron bridge, and the fishing harbor are procedural geometry. GLSL draws the volumetric clouds and the rain curtain. A rendered plane reflects the water live, and a Canvas 2D layer adds raindrops on the glass. Each window light is controlled on its own through an instance attribute. The lighting rhythm is in [src/power.js](src/power.js). Charging and the tram’s rules are in [src/play.js](src/play.js). Interface copy is in [src/i18n.js](src/i18n.js).
 
 ```sh
 npm test
 npm run build
 ```
 
-`dist/` 可部署到静态站点。字体为 Instrument Serif。
+`dist/` can be deployed as a static site. The typeface is Instrument Serif.
